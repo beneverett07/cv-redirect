@@ -42,7 +42,7 @@
     .cv-container {
         display: grid;
         grid-template-columns: 65% 35%;
-        grid-template-rows: auto 1fr;
+        grid-template-rows: auto 1fr auto;
         max-width: 1200px;
         width: 100%;
         min-width: 980px; /* Forces browser to render desktop scale when requested */
@@ -72,9 +72,29 @@
     .sidebar-top p { margin-bottom: 0; }
     #sec-profile { margin-top: 0 !important; padding-top: 5px; }
 
-    /* Space out the extra section on desktop */
-    .extra-section {
-        padding-top: 10px;
+    /* --- Horizontal References Footer (Desktop) --- */
+    .references-section {
+        grid-column: 1 / span 2;
+        grid-row: 3;
+        background-color: #f9fafb;
+        border-top: 3px solid var(--primary-color);
+        padding: 30px 50px 35px 50px;
+    }
+
+    .references-section h2 {
+        color: var(--primary-color);
+        border-bottom: 2px solid var(--secondary-color);
+        padding-bottom: 6px;
+        margin: 0 0 20px 0;
+        font-size: 1.25rem;
+        letter-spacing: 1px;
+        text-shadow: -1px 1px 1px #cbd5e1;
+    }
+
+    .references-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px 40px;
     }
 
     /* --- Components & Typography --- */
@@ -214,9 +234,23 @@
     .contact-text { color: #ffffff; font-weight: 500; text-decoration: none; transition: color 0.2s; }
     a:hover .contact-text { color: var(--secondary-color); }
 
-    .reference-block { margin-bottom: 20px; font-size: 0.9rem; }
-    /* --- .reference-name { font-weight: bold; color: var(--secondary-color); } --- */
-    .reference-name { font-weight: bold; color: #ffffff; }
+    .reference-block {
+        font-size: 0.92rem;
+        line-height: 1.45;
+        color: var(--text-color);
+    }
+    .reference-name {
+        font-weight: bold;
+        color: var(--primary-color);
+        font-size: 1rem;
+    }
+    .reference-block a {
+        color: var(--primary-color);
+        font-weight: 500;
+    }
+    .reference-block a:hover {
+        color: var(--secondary-color);
+    }
     
     /* --- Video Section --- */
     .video-thumbnail {
@@ -295,8 +329,27 @@
         .sidebar-top { padding: 15px 25px; order: 1; }
         .main-content { display: contents; } 
         .career-section { padding: 20px 25px 20px 25px; order: 2; }
-        .sidebar-bottom { padding: 15px 25px; order: 3; }
-        .extra-section { padding: 20px 25px 40px 25px; order: 4; }
+        .sidebar-bottom { padding: 15px 25px 25px 25px; order: 3; }
+        .references-section { padding: 20px 25px 30px 25px; order: 4; }
+
+        .references-grid {
+            grid-template-columns: 1fr;
+            gap: 0;
+        }
+
+        .reference-block {
+            padding: 12px 0;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .reference-block:first-child {
+            padding-top: 0;
+        }
+
+        .reference-block:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
 
         .profile-img-container { margin: -15px -15px 0 -15px; } 
         
@@ -323,10 +376,6 @@
 
         .mobile-nav { display: block; text-align: center; margin-bottom: 15px; }
         .nav-label { display: block; color: #fff; font-size: 0.8rem; margin-bottom: 2px; } 
-        /*
-		.nav-pills { display: grid; grid-template-columns: repeat(3, auto); gap: 5px; justify-content: center; }
-        .nav-pills a { background: var(--secondary-color); color: #fff; padding: 5px 10px; border-radius: 12px; font-size: 0.75rem; }
-		*/
 		
 		.nav-pills { 
 		            display: flex; 
@@ -337,7 +386,7 @@
 		            margin: 0 auto;
 		        }
         
-		/* Secondary "Soft" Buttons - Locked 3-Column Grid */
+		/* Secondary "Soft" Buttons - Locked 2-Column Grid for 4 items */
         .nav-pills a { 
             background: rgba(16, 185, 129, 0.15); 
             color: #ffffff; 
@@ -345,7 +394,7 @@
             border-radius: 20px; 
             font-size: 0.8rem; /* Increased to 0.8rem for better readability */
             text-align: center; 
-            width: calc((100% - 16px) / 3); 
+            width: calc((100% - 8px) / 2); 
             padding: 6px 0; 
             box-sizing: border-box; 
         }
@@ -360,7 +409,7 @@
             border: 1px solid #08916d;
             box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
             width: auto; 
-            padding: 6px 4px; /* Reduced the internal left/right cushion from 10px down to 4px */
+            padding: 6px 12px; /* Balanced horizontal padding for the 2-button row */
         }
 		
         .mobile-details-heading { 
@@ -383,8 +432,8 @@
             color: var(--secondary-color);
             font-size: 0.85rem;
             font-weight: bold;
-            margin-top: 5px;
-            margin-bottom: 15px;
+            margin-top: 10px;
+            margin-bottom: 5px;
         }
     }
 
@@ -395,6 +444,8 @@
         .cv-container { display: grid !important; grid-template-columns: 67% 33% !important; box-shadow: none; min-width: 0; }
         .main-content { padding: 15px 25px !important; }
         .sidebar-top, .sidebar-bottom { padding: 15px !important; background: var(--sidebar-bg) !important; color: #fff !important; }
+        .references-section { padding: 15px 25px !important; background: #f9fafb !important; }
+        .references-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 10px 25px !important; }
         .career-table td { padding: 3px 0 !important; border-bottom: 1px solid #eee !important; }
         .inline-row td { padding: 1px 0 !important; }
         .desktop-header h1 { font-size: 2rem !important; }
@@ -434,8 +485,6 @@
 			    <a href="#sec-details">Details</a>
 			    <a href="#sec-contact">Contact</a>
 			    <a href="#sec-references">References</a>
-			    <a href="#sec-coaching">Coaching</a>
-			    <a href="#sec-education">Education</a>
 			</div>
         </div>
 
@@ -504,7 +553,7 @@
                                 <a href="https://www.transfermarkt.com/benjamin-everett/nationalmannschaft/spieler/1519580" target="_blank" class="tm-inline-link">
                                     → 📊 Transfermarkt
                                 </a>
-                            </td>
+                            </li>
                         </ul>
                     </td>
                 </tr>
@@ -612,44 +661,6 @@
             </table>
             <a href="#top" class="back-to-top">↑ Back to menu</a>
         </div>
-
-        <div class="extra-section">
-			<h2 id="sec-coaching">COACHING & CERTIFICATIONS</h2>
-            
-            <strong style="font-size: 0.95em; color: var(--primary-color);">Coaching Experience</strong>
-            <ul class="stats-list" style="padding-left: 0; list-style-type: disc; padding-left: 20px; margin-bottom: 15px;">
-                <li>U13 Elite Coach – Kickstart Rush FC – Sep. 2026 – Present</li>
-                <li>Youth GK Coach – Kickstart Rush FC – Sep. 2026 – Present</li>
-                <li>U9 Head Coach – Kickstart Rush FC – Sep. 2024 – Dec. 2025</li>
-                <li>Youth GK Coach – Kickstart Rush FC – Jan. 2025 – Dec. 2025</li>
-                <li>U9–U13 GK Coach – Joshua James Goalkeeping School – Sep. 2024 – Dec. 2025</li>
-                <li>U17 Assistant Coach – Kickstart Rush FC – Jan. 2025 – Jul. 2025</li>
-            </ul>
-
-            <strong style="font-size: 0.95em; color: var(--primary-color);">Licenses & Certifications</strong>
-            <ul class="stats-list" style="padding-left: 0; list-style-type: disc; padding-left: 20px;">
-                <li><a href="https://learning.ussoccer.com/directory?ussfId=1000000002341846">U.S. Soccer Federation - USSF-ID: 1000-0000-0234-1846</a>
-                    <ul style="list-style-type: circle; margin-left: 20px; margin-top: 5px;">
-                        <li>Introduction to Grassroots Coaching - Apr. 2025</li>
-                        <li>Introduction to Safe and Healthy Playing Environments - May 2025</li>
-                        <li>Grassroots 4v4 Online Coaching License - May 2025</li>
-                        <li>Grassroots 7v7 Online Coaching License - Jul. 2025</li>
-                        <li>Grassroots 9v9 Online Coaching License - Nov. 2025</li>
-                        <!-- <li>Grassroots 11v11 Online Coaching License - in progress</li> -->
-                    </ul>
-                </li>
-                <li><a href="https://thelocker.coach.ca/access/account/public">Coaching Association of Canada, NCCP# 7006931</a><br>
-                    National Coaching Certification Program Level 1 – Jul. 2025</li>
-            </ul>
-            <a href="#top" class="back-to-top">↑ Back to menu</a>
-
-            <h2 id="sec-education">EDUCATION</h2>
-            <ul class="stats-list" style="padding-left: 0; list-style-type: disc; padding-left: 20px;">
-                <li>Homeschooled – grad year 2026</li>
-                <li>AIP Language Institute, Valencia, Spain – Spanish – Jan. - Aug. 2026</li>
-            </ul>
-            <a href="#top" class="back-to-top">↑ Back to menu</a>
-        </div>
     </div>
 
     <div class="sidebar-bottom">
@@ -704,39 +715,38 @@
         <li><strong>Full Match Videos:</strong>  <a href="https://cv.beneverettgk.com/video.html" target="_blank" title="Watch Full Match Videos"><strong>Click Here</strong></a></li>
         </ul>
         <a href="#top" class="back-to-top">↑ Back to menu</a>
+    </div>
 
+    <div class="references-section">
         <h2 id="sec-references">REFERENCES</h2>
-        
-        <div class="reference-block">
-            <span class="reference-name">Renaldo Gilkes, CONCACAF A</span><br>
-            Technical Director, Kickstart Rush FC<br>
-            Head Coach, Kickstart Rush Men's 1st Team<br>
-            <a href="mailto:rgilkes@kickstartrush.com">rgilkes@kickstartrush.com</a><br>
-            +1 (246) 825-0607
-        </div>
-        <hr class="video-separator">
-        <div class="reference-block">
-            <span class="reference-name">Daniel Rowe, M.Sc. CSCS</span><br>
-            Head Performance Coach, Become Elite Academy<br>
-            <a href="mailto:becomeelite246@gmail.com">becomeelite246@gmail.com</a><br>
-            +1 (246) 834-0847
-        </div>
-        <hr class="video-separator">       
-        <div class="reference-block">
-            <span class="reference-name">Christian Benjamin, USSF, USC</span><br>
-            Owner and Founder of KeeperStop.com<br>
-            <a href="mailto:christian@keeperstop.com">christian@keeperstop.com</a><br>
-            +1 (508) 221-6819
-        </div>
-        <hr class="video-separator">
-        <div class="reference-block">
-            <span class="reference-name">Chad Bynoe, CONCACAF C</span><br>
-            Head Coach, UWI Blackbirds Men's 1st Team<br>
-            Physical Trainer, Barbados Men's National Team<br>
-            +1 (246) 844-9644
+        <div class="references-grid">
+            <div class="reference-block">
+                <span class="reference-name">Renaldo Gilkes, CONCACAF A</span><br>
+                Technical Director, Kickstart Rush FC<br>
+                Head Coach, Kickstart Rush Men's 1st Team<br>
+                <a href="mailto:rgilkes@kickstartrush.com">rgilkes@kickstartrush.com</a><br>
+                +1 (246) 825-0607
+            </div>
+            <div class="reference-block">
+                <span class="reference-name">Daniel Rowe, M.Sc. CSCS</span><br>
+                Head Performance Coach, Become Elite Academy<br>
+                <a href="mailto:becomeelite246@gmail.com">becomeelite246@gmail.com</a><br>
+                +1 (246) 834-0847
+            </div>
+            <div class="reference-block">
+                <span class="reference-name">Christian Benjamin, USSF, USC</span><br>
+                Owner and Founder of KeeperStop.com<br>
+                <a href="mailto:christian@keeperstop.com">christian@keeperstop.com</a><br>
+                +1 (508) 221-6819
+            </div>
+            <div class="reference-block">
+                <span class="reference-name">Chad Bynoe, CONCACAF C</span><br>
+                Head Coach, UWI Blackbirds Men's 1st Team<br>
+                Physical Trainer, Barbados Men's National Team<br>
+                +1 (246) 844-9644
+            </div>
         </div>
         <a href="#top" class="back-to-top">↑ Back to menu</a>
-
     </div>
 
 </div>      

@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Benjamin Everett - Goalkeeper CV</title>
+    <link rel="preload" as="image" href="images/ben-u20-action-profile-small-alpha.webp">
+    <link rel="preload" as="image" href="images/highlight_video_thumbnail.jpg">
+    
+    <script>
+        // Detects if iOS is spoofing a desktop Mac and touch is active
+        if (navigator.userAgent.includes('Macintosh') && 'ontouchend' in document) {
+            // Force the viewport to a desktop scaling baseline
+            document.querySelector('meta[name="viewport"]').setAttribute('content', 'width=1200, initial-scale=0.25');
+            // Add a class to the body so the CSS knows to drop mobile rules
+            document.documentElement.classList.add('forced-desktop');
+        }
+    </script>
+
+<style>
+    :root {
+        --primary-color: #073763ff;
+        --secondary-color: #10b981;
+        --text-color: #333;
+        --bg-color: #f3f4f6;
+        --sidebar-bg: #073763ff;
+        --sidebar-text: #f9fafb;
+    }
+
+    /* --- Base Elements --- */
+    html { scroll-behavior: smooth; }
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background-color: var(--bg-color);
+        color: var(--text-color);
+        margin: 0;
+        padding: clamp(10px, 2vw, 20px);
+        line-height: 1.5;
+    }
+
+    /* --- Layout Structure --- */
+    .cv-container {
+        display: grid;
+        grid-template-columns: 65% 35%;
+        grid-template-rows: auto 1fr;
+        max-width: 1200px;
+        width: 100%;
+        min-width: 980px; /* Forces browser to render desktop scale when requested */
+        box-sizing: border-box;
+        margin: 40px auto;
+        background-color: #ffffff;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        border-radius: 16px;
+        overflow: hidden;
+    }
+    .main-content {
+        grid-column: 1;
+        grid-row: 1 / span 2;
+        padding: 40px 50px;
+    }
+
+    .sidebar-top, .sidebar-bottom {
+        grid-column: 2;
+        background-color: var(--sidebar-bg);
+        color: var(--sidebar-text);
+        padding: 0 30px;
+    }
+
+    .sidebar-top { grid-row: 1; padding-top: 40px; padding-bottom: 0; }
+    .sidebar-bottom { grid-row: 2; padding-bottom: 40px; }
+
+    .sidebar-top p { margin-bottom: 0; }
+    #sec-profile { margin-top: 0 !important; padding-top: 5px; }
+
+    /* Space out the extra section on desktop */
+    .extra-section {
+        padding-top: 10px;
+    }
+
+    /* --- Components & Typography --- */
+    .profile-img-container {
+        text-align: center;
+        margin: -30px -22px -5px -20px;
+    }
+
+    .profile-img {
+        width: 100%;
+        height: auto;
+        display: block;
+        object-fit: contain;
+        aspect-ratio: 360 / 480;
+    }
+
+    h1, h2, h3 { text-transform: uppercase; }
+    
+    .top-header-wrapper { 
+        margin-bottom: 15px;
+        text-align: center; 
+    }
+    .header-titles h1 { 
+        color: var(--primary-color); 
+        font-size: 2.5rem; 
+        margin: 0 0 8px 0;
+        letter-spacing: 2px; 
+        line-height: 1.1; 
+    }
+    .header-titles h3 { 
+        color: var(--secondary-color); 
+        font-size: 1.75rem; 
+        margin: 0; 
+        letter-spacing: 3px; 
+    }
+    
+    .header-stat-bar {
+        display: flex;
+        flex-wrap: wrap; 
+        justify-content: center; 
+        gap: 10px 15px; 
+        background-color: transparent; 
+        padding: 0;
+        margin-bottom: 15px;
+        font-size: 0.9rem;
+    }
+    
+    .mobile-details-heading { 
+        display: none;
+    }
+    
+    .main-content h2 {
+        color: var(--primary-color);
+        border-bottom: 3px solid var(--primary-color);
+        padding-bottom: 5px;
+        margin-top: 10px; /* Collapses the default browser space above headers */
+        margin-bottom: 5px;
+        letter-spacing: 1px;
+        text-shadow: -1px 1px 1px #cbd5e1;
+    }
+
+    .sidebar-top h2, .sidebar-bottom h2 {
+        color: var(--secondary-color);
+        border-bottom: 2px solid var(--secondary-color);
+        padding-bottom: 8px;
+        margin: 15px 0 15px 0;
+        font-size: 1.2rem;
+        letter-spacing: 1px;
+		text-shadow: -1px 1px 1px #27523f;
+    }
+
+    .inline-flag {
+        height: 1.1em; /* Ties the image height directly to the text size */
+        width: auto; /* Keeps the flag proportional */
+        vertical-align: -0.15em; /* Drops the image down slightly so it sits perfectly on the text baseline */
+        margin-left: 4px;
+        margin-right: 2px;
+    }
+    
+    p, ul { font-size: 0.95rem; margin-bottom: 10px; }
+    ul { list-style: none; padding: 0; line-height: 1.2;}
+    li { margin-bottom: 4px; }
+    a { color: var(--secondary-color); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* --- Football Career Table --- */
+    .career-table { width: 100%; border-collapse: collapse; }
+    .career-table td { padding: 12px 0; border-bottom: 1px solid #e5e7eb; vertical-align: top; }
+    .career-table tr:last-child td { border-bottom: none; }
+
+    .career-date { font-weight: bold; color: var(--primary-color); display: block; font-size: 0.95rem; }
+    .team-name { font-weight: bold; font-size: 1.1rem; display: block; margin-bottom: 4px; line-height: 1.2;}
+    .stats-list { margin: 4px 0 0 0; padding-left: 20px; font-size: 0.95rem; color: #4b5563; }
+    .tm-inline-link {
+        color: var(--primary-color);
+        font-size: 0.9em;
+        font-weight: 600;
+        margin-left: 5px;
+    }
+
+    .tm-inline-link:hover {
+        text-decoration: underline;
+    }
+
+    /* Tightened Inline Rows for Football Career */
+    .inline-row td { padding: 2px 0 !important; }
+    .inline-row .career-date, .inline-row .team-name { display: inline !important; line-height: 1.2 !important; }
+    .inline-row .career-date::after { content: " - "; color: var(--text-color); font-weight: normal; margin: 0 4px; }
+    .inline-row .career-date { font-size: 0.9rem !important; }
+    .inline-row .team-name { font-size: 0.95rem !important; }
+
+    /* --- Contact & References --- */
+    .contact-wrapper { display: flex; flex-direction: column; gap: 1px; font-size: 0.95rem; }
+    .contact-row { display: flex; align-items: center; }
+    .contact-icon { 
+        width: 20px; 
+        height: 20px; 
+        margin-right: 10px;
+        margin-left: 1px;
+        object-fit: contain; 
+        filter: drop-shadow(0px 0px 1px rgba(255, 255, 255, 0.7));
+        transition: transform 0.2s ease, filter 0.2s ease;
+    }
+
+    .contact-icon:hover {
+        transform: scale(1.1);
+        filter: drop-shadow(0px 0px 4px rgba(255, 255, 255, 0.9));
+    }
+    .emoji-icon { font-size: 20px; width: 24px; margin-right: 12px; text-align: center; display: inline-block; }
+    .social-group { 
+        display: flex; 
+        gap: 1px; 
+        margin-top: 4px;
+        margin-right: 2px;
+        margin-left: 1px;
+    }
+    .contact-text { color: #ffffff; font-weight: 500; text-decoration: none; transition: color 0.2s; }
+    a:hover .contact-text { color: var(--secondary-color); }
+
+    .reference-block { margin-bottom: 20px; font-size: 0.9rem; }
+    /* --- .reference-name { font-weight: bold; color: var(--secondary-color); } --- */
+    .reference-name { font-weight: bold; color: #ffffff; }
+    
+    /* --- Video Section --- */
+    .video-thumbnail {
+        max-width: 100%;
+        width: 100%;
+        height: auto;
+        display: block;
+        border-radius: 4px;
+        margin-bottom: 8px;
+        box-sizing: border-box; 
+        /* Smoothly transitions the image filter when hovered */
+        transition: filter 0.2s ease, transform 0.2s ease; 
+    }
+
+    .video-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        line-height: 1.2;
+    }
+
+    .video-list li {
+        margin: 0;
+    }
+
+    .thumbnail-link {
+        display: block;
+        width: 100%;
+        box-sizing: border-box;
+        aspect-ratio: 16 / 9; 
+        border-radius: 4px;
+        margin-top: 6px;    
+        margin-bottom: 8px;
+        /* Smoothly transitions the green outer glow */
+        transition: box-shadow 0.2s ease; 
+    }
+    
+    /* ACTIONS ON HOVER: */
+    .thumbnail-link:hover {
+        /* Pushes the 4px green frame OUTWARD so it is fully visible */
+        box-shadow: 0 0 0 4px var(--secondary-color); 
+    }
+
+    .thumbnail-link:hover .video-thumbnail {
+        filter: brightness(1.1); /* Makes the thumbnail slightly vivid/bright on hover */
+        transform: scale(1.01); /* Gives it a microscopic physical "pop" forward */
+    }
+
+    .video-separator {
+        border: 0;
+        height: 1px;
+        background-color: rgba(16, 185, 129, 0.3); /* Your secondary green, set to a subtle hairline opacity */
+        margin: 18px 0; /* Creates 18px of breathing room above and below the line */
+        width: 100%;
+    }
+    
+    /* --- Navigation (Mobile Only) --- */
+    .mobile-header, .mobile-nav, .back-to-top { display: none; }
+
+    /* --- Mobile Styles --- */
+    @media screen and (max-width: 768px) and (pointer: coarse) {
+        html.forced-desktop & { display: none; } /* Ignores mobile rules if desktop is forced */
+        body { padding: 10px; }
+        
+        /* Switches grid completely off to maintain native vertical stacking on touch screens */
+        .cv-container { 
+            display: flex; 
+            flex-direction: column; 
+            margin: 5px 10px 20px 10px; 
+            border-radius: 16px;
+            width: auto;
+            min-width: 0;
+        }
+        
+        /* MAGIC REORDERING: Positions sections safely on mobile without breaking template */
+        .sidebar-top { padding: 15px 25px; order: 1; }
+        .main-content { display: contents; } 
+        .career-section { padding: 20px 25px 20px 25px; order: 2; }
+        .sidebar-bottom { padding: 15px 25px; order: 3; }
+        .extra-section { padding: 20px 25px 40px 25px; order: 4; }
+
+        .profile-img-container { margin: -15px -15px 0 -15px; } 
+        
+        .top-header-wrapper { display: none; } 
+        
+        .header-stat-bar { 
+            background-color: transparent; 
+            padding: 0; 
+            margin-bottom: 5px; 
+            flex-direction: column; 
+            gap: 5px;
+        }
+      
+        .mobile-header { display: block; text-align: center; margin-bottom: 5px; } 
+		.mobile-header h1 { 
+		            font-size: clamp(1.3rem, 7vw, 1.7rem); /* Dynamically shrinks from 1.7rem down to 1.3rem on tiny screens */
+		            white-space: nowrap; /* Strictly forbids the text from wrapping to a second line */
+		            color: #fff; 
+					text-shadow: -2px 2px 1px #4a5568; 
+		            line-height: 1.1; 
+		            margin: 0 0 2px 0; 
+		        }
+        .mobile-header h3 { font-size: 1.1rem; color: var(--secondary-color); line-height: 1.1; margin: 0; text-shadow: -1px 1px 1px #27523f;}
+
+        .mobile-nav { display: block; text-align: center; margin-bottom: 15px; }
+        .nav-label { display: block; color: #fff; font-size: 0.8rem; margin-bottom: 2px; } 
+        /*
+		.nav-pills { display: grid; grid-template-columns: repeat(3, auto); gap: 5px; justify-content: center; }
+        .nav-pills a { background: var(--secondary-color); color: #fff; padding: 5px 10px; border-radius: 12px; font-size: 0.75rem; }
+		*/
+		
+		.nav-pills { 
+		            display: flex; 
+		            flex-wrap: wrap; 
+		            gap: 8px; 
+		            justify-content: center; 
+		            max-width: 365px; 
+		            margin: 0 auto;
+		        }
+        
+		/* Secondary "Soft" Buttons - Locked 3-Column Grid */
+        .nav-pills a { 
+            background: rgba(16, 185, 129, 0.15); 
+            color: #ffffff; 
+            border: 1px solid var(--secondary-color);
+            border-radius: 20px; 
+            font-size: 0.8rem; /* Increased to 0.8rem for better readability */
+            text-align: center; 
+            width: calc((100% - 16px) / 3); 
+            padding: 6px 0; 
+            box-sizing: border-box; 
+        }
+
+        /* Primary "Hero" Buttons */
+        .nav-pills a.primary-pill { 
+            background: #08916d; 
+            color: #ffffff; 
+            font-weight: bold; 
+            letter-spacing: normal; /* Removed the 0.5px spacing to save crucial horizontal pixels */
+            text-shadow: 0 1px 1px rgba(0, 0, 0, 0.6); 
+            border: 1px solid #08916d;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+            width: auto; 
+            padding: 6px 4px; /* Reduced the internal left/right cushion from 10px down to 4px */
+        }
+		
+        .mobile-details-heading { 
+            display: block; 
+            color: var(--primary-color);
+            border-bottom: 3px solid var(--primary-color);
+            padding-bottom: 5px;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+        
+        .career-table, .career-table tr, .career-table td { display: block; width: 100%; }
+        .career-table tr { margin-bottom: 15px; border-bottom: 1px solid #e5e7eb; padding-bottom: 15px; }
+        .career-table td { padding: 0; border-bottom: none; }
+
+        .back-to-top {
+            display: inline-block;
+            color: var(--secondary-color);
+            font-size: 0.85rem;
+            font-weight: bold;
+            margin-top: 5px;
+            margin-bottom: 15px;
+        }
+    }
+
+    /* --- Print Styles --- */
+    @media print {
+        @page { margin: 0.5cm; }
+        body { padding: 0; background: #fff; font-size: 11px !important; line-height: 1.2 !important; }
+        .cv-container { display: grid !important; grid-template-columns: 67% 33% !important; box-shadow: none; min-width: 0; }
+        .main-content { padding: 15px 25px !important; }
+        .sidebar-top, .sidebar-bottom { padding: 15px !important; background: var(--sidebar-bg) !important; color: #fff !important; }
+        .career-table td { padding: 3px 0 !important; border-bottom: 1px solid #eee !important; }
+        .inline-row td { padding: 1px 0 !important; }
+        .desktop-header h1 { font-size: 2rem !important; }
+        .desktop-header h3 { font-size: 1rem !important; margin-bottom: 15px !important; }
+        .pdf-btn, .mobile-nav, .mobile-header, .back-to-top { display: none !important; }
+    }
+</style>
+</head>
+<body id="top">
+
+<div class="cv-container">
+    
+    <div class="sidebar-top">
+        <div class="profile-img-container">
+            <picture>
+                <source srcset="images/ben-u20-action-profile-small-alpha.webp" type="image/webp">
+                <img src="images/ben-u20-action-profile-small-alpha.png" 
+                     alt="Benjamin Everett" 
+                     class="profile-img" 
+                     width="360" 
+                     height="480">
+            </picture>
+        </div>
+
+        <div class="mobile-header">
+            <h1>BENJAMIN EVERETT</h1>
+            <h3>GOALKEEPER</h3>
+        </div>
+
+        <div class="mobile-nav">
+            <span class="nav-label">Go to...</span>
+			<div class="nav-pills">
+			    <a href="#sec-video" class="primary-pill">▶️ Highlight Video</a>
+			    <a href="#sec-career" class="primary-pill">Career History</a>
+    
+			    <a href="#sec-profile">Profile</a>
+			    <a href="#sec-details">Details</a>
+			    <a href="#sec-contact">Contact</a>
+			    <a href="#sec-references">References</a>
+			    <a href="#sec-coaching">Coaching</a>
+			    <a href="#sec-education">Education</a>
+			</div>
+        </div>
+
+        <h2 id="sec-profile">PROFILE</h2>
+        <p>Barbados U20 National Team goalkeeper with senior men’s football experience from age 15 and experience in the Spanish football system with Godella C.F. (FFCV). A modern goalkeeper who combines shot-stopping, command of the penalty area and 1v1 ability with confident distribution and playing out from the back, supported by strong decision-making, positioning, tactical leadership and communication.</p>
+        <a href="#top" class="back-to-top">↑ Back to menu</a>
+    </div>
+
+    <div class="main-content">
+        <div class="career-section">
+            <div class="top-header-wrapper">
+                <div class="header-titles">
+                    <h1>BENJAMIN EVERETT</h1>
+                    <h3>GOALKEEPER</h3>
+                </div>
+            </div>
+
+            <h2 id="sec-details" class="mobile-details-heading">DETAILS</h2>
+            
+            <div class="header-stat-bar">
+                <span><strong>Date of birth:</strong> October 12, 2007</span>
+                <span><strong>Passports:</strong> Barbados <img src="images/flag-barbados_1f1e7-1f1e7.png" alt="Barbados Flag" class="inline-flag"> / USA <img src="images/flag-united-states_1f1fa-1f1f8.png" alt="USA Flag" class="inline-flag"></span>
+                <span><strong>Location:</strong> Barbados <img src="images/flag-barbados_1f1e7-1f1e7.png" alt="Barbados Flag" class="inline-flag"></span>
+                <span><strong>Height:</strong> 180cm / 5'11"</span>
+                <span><strong>Weight:</strong> 76kg / 167lbs</span>
+                <span><strong>Foot:</strong> Both (right dominant)</span>
+                <a href="#top" class="back-to-top">↑ Back to menu</a>
+            </div>
+            
+
+            <h2 id="sec-career">FOOTBALL CAREER</h2>
+            <table class="career-table">
+                <tr>
+                    <td>
+                        <span class="career-date">2026 Aug. - Present.</span>
+                        <span class="team-name">Kickstart Rush Men's 1st Team, Barbados Premier League</span>
+                        <div style="margin: 5px 0; font-weight: bold; color: #333;">
+                        </div>
+                        <div style="margin-top: 10px;">
+                        <strong style="font-size: 0.95em;">The Prime Minister's Cup 2026 (Semi-Pro)</strong>
+                        <ul class="stats-list" style="margin-bottom: 8px;">
+						<li>4 appearances, 77% Save Percentage (17/22 shots), 1 x Clean Sheet</li>
+						</ul>
+                        </div>
+                    </td>
+                </tr>
+				<tr>
+                    <td>
+                        <span class="career-date">2026 Jan. - Aug.</span>
+                        <span class="team-name">Godella C.F. Juvenil & Spain Rush-SPF Academy | Valencia, Spain</span>
+                        <div style="margin: 5px 0; font-weight: bold; color: #333;">
+                        </div>
+                        <ul class="stats-list" style="margin-bottom: 8px;">
+						<li>Godella: 4 appearances, 69% Save Percentage (27/39 shots), 2 x Assists</li>
+						<li>Spain Rush-SPF: Training/Friendlies</li>
+						</ul>
+					</td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="career-date">2026 Feb. 24 - Mar. 4</span>
+                        <span class="team-name">Barbados U20 National Team</span>
+                        <ul class="stats-list">
+                            <li>
+                                Concacaf U20 Qualifiers, Costa Rica, 3 Caps as starting GK
+                                <a href="https://www.transfermarkt.com/benjamin-everett/nationalmannschaft/spieler/1519580" target="_blank" class="tm-inline-link">
+                                    → 📊 Transfermarkt
+                                </a>
+                            </td>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="career-date">2025 Jan. - Dec.</span>
+                        <span class="team-name">Kickstart Rush Men's 1st Team, Barbados Premier League</span>
+                        <div style="margin: 5px 0; font-weight: bold; color: #333;">
+                            22 Total Appearances | 3x Clean Sheets
+                        </div>
+        
+                        <div style="margin-top: 10px;">
+                        <strong style="font-size: 0.95em;">The Prime Minister's Cup 2025 (Semi-Pro, 2nd Place)</strong>
+                        <ul class="stats-list" style="margin-bottom: 8px;">
+                            <li>🏆 <strong>The Prime Minister's Cup Best Goalkeeper Award</strong></li>
+                            <li>6 appearances, 70% Save Percentage (32/46 shots), 2x MOTM</li>
+                        </ul>
+
+                        <strong style="font-size: 0.95em;">2025 Barbados Football Association (BFA) Champions Cup (2nd Place)</strong>
+                        <ul class="stats-list" style="margin-bottom: 8px;">
+                            <li>🏆 <strong>BFA Champions Cup Best Goalkeeper Award</strong></li>
+                            <li>5 appearances, 78% Save Percentage (14/18 shots), 1x Clean Sheet</li>
+                            <li>1x Penalty Save, 4x Penalty Shootout Saves</li>
+                            </ul>
+
+                        <strong style="font-size: 0.95em;">BFA Premier League (Top Flight)</strong>
+                        <ul class="stats-list">
+                            <li>11 appearances, 67% Save Percentage (40/60 shots), 2x Clean Sheets</li>
+                        </ul>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="career-date">2024 Jan. - Nov.</span>
+                        <span class="team-name">Kickstart Rush Men's 1st Team, BFA Premier League & Reserve League, & The Prime Minister's Cup</span>
+                        <ul class="stats-list">
+                            <li>BFA Premier League debut, age 16 - Jan. 2024</li>
+                            <li>11 appearances, 3x clean sheets</li>
+                            <li>3rd Place in Premier League, 4th Place in The Prime Minister's Cup</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="career-date">2023 Jan. - Nov.</span>
+                        <span class="team-name">Kickstart Rush Men's 1st Team, BFA Div. 1 & Champions Cup</span>
+                        <ul class="stats-list">
+                            <li>BFA Div. 1 debut, age 15 - Apr. 2023</li>
+                            <li>10 appearances, 3x clean sheets</li>
+                            <li>2nd Place in Div. 1, Promoted to Premier League</li>
+                        </ul>
+                    </td>
+                </tr>
+                
+                <tr class="inline-row">
+                    <td>
+                        <span class="career-date">2024 Jun. 24-26</span>
+                        <span class="team-name">NextUP Football Combine, Barbados</span>
+                        🏆 <strong>Goalkeeper Award</strong>
+                    </td>
+                </tr>
+                <tr class="inline-row">
+                    <td>
+                        <span class="career-date">2024 Apr.</span>
+                        <span class="team-name">35th Barbados Cup, Kickstart Rush U17, Champions, GK</span>
+                    </td>
+                </tr>
+                <tr class="inline-row">
+                    <td>
+                        <span class="career-date">2024 Jan.</span>
+                        <span class="team-name">Barbados U20 National Men's Team, Provisional Squad, GK (age 16)</span>
+                    </td>
+                </tr>
+                <tr class="inline-row">
+                    <td>
+                        <span class="career-date">2023 Nov.</span>
+                        <span class="team-name">International Rush Cup, FL - Kickstart Rush U16, 3rd Place</span>
+                    </td>
+                </tr>
+                <tr class="inline-row">
+                    <td>
+                        <span class="career-date">2023 Aug.</span>
+                        <span class="team-name">South Rush Cup, LA, GK, U19 Champions (age 15)</span>
+                    </td>
+                </tr>
+                <tr class="inline-row">
+                    <td>
+                        <span class="career-date">2023 Jan. - 2024 Dec.</span>
+                        <span class="team-name">Kickstart Rush U17, GK</span>
+                    </td>
+                </tr>
+                <tr class="inline-row">
+                    <td>
+                        <span class="career-date">2021 Jan. - 2022 Dec.</span>
+                        <span class="team-name">Kickstart Rush U15, CB, RB</span>
+                    </td>
+                </tr>
+                <tr class="inline-row">
+                    <td>
+                        <span class="career-date">2016 Jan. - 2020 Dec.</span>
+                        <span class="team-name">Kickstart Rush U9-U13, GK</span>
+                    </td>
+                </tr>
+            </table>
+            <a href="#top" class="back-to-top">↑ Back to menu</a>
+        </div>
+
+        <div class="extra-section">
+			<h2 id="sec-coaching">COACHING & CERTIFICATIONS</h2>
+            
+            <strong style="font-size: 0.95em; color: var(--primary-color);">Coaching Experience</strong>
+            <ul class="stats-list" style="padding-left: 0; list-style-type: disc; padding-left: 20px; margin-bottom: 15px;">
+                <li>U13 Elite Coach – Kickstart Rush FC – Sep. 2026 – Present</li>
+                <li>Youth GK Coach – Kickstart Rush FC – Sep. 2026 – Present</li>
+                <li>U9 Head Coach – Kickstart Rush FC – Sep. 2024 – Dec. 2025</li>
+                <li>Youth GK Coach – Kickstart Rush FC – Jan. 2025 – Dec. 2025</li>
+                <li>U9–U13 GK Coach – Joshua James Goalkeeping School – Sep. 2024 – Dec. 2025</li>
+                <li>U17 Assistant Coach – Kickstart Rush FC – Jan. 2025 – Jul. 2025</li>
+            </ul>
+
+            <strong style="font-size: 0.95em; color: var(--primary-color);">Licenses & Certifications</strong>
+            <ul class="stats-list" style="padding-left: 0; list-style-type: disc; padding-left: 20px;">
+                <li><a href="https://learning.ussoccer.com/directory?ussfId=1000000002341846">U.S. Soccer Federation - USSF-ID: 1000-0000-0234-1846</a>
+                    <ul style="list-style-type: circle; margin-left: 20px; margin-top: 5px;">
+                        <li>Introduction to Grassroots Coaching - Apr. 2025</li>
+                        <li>Introduction to Safe and Healthy Playing Environments - May 2025</li>
+                        <li>Grassroots 4v4 Online Coaching License - May 2025</li>
+                        <li>Grassroots 7v7 Online Coaching License - Jul. 2025</li>
+                        <li>Grassroots 9v9 Online Coaching License - Nov. 2025</li>
+                        <!-- <li>Grassroots 11v11 Online Coaching License - in progress</li> -->
+                    </ul>
+                </li>
+                <li><a href="https://thelocker.coach.ca/access/account/public">Coaching Association of Canada, NCCP# 7006931</a><br>
+                    National Coaching Certification Program Level 1 – Jul. 2025</li>
+            </ul>
+            <a href="#top" class="back-to-top">↑ Back to menu</a>
+
+            <h2 id="sec-education">EDUCATION</h2>
+            <ul class="stats-list" style="padding-left: 0; list-style-type: disc; padding-left: 20px;">
+                <li>Homeschooled – grad year 2026</li>
+                <li>AIP Language Institute, Valencia, Spain – Spanish – Jan. - Aug. 2026</li>
+            </ul>
+            <a href="#top" class="back-to-top">↑ Back to menu</a>
+        </div>
+    </div>
+
+    <div class="sidebar-bottom">
+        <h2 id="sec-contact">CONTACT</h2>
+        <div class="contact-wrapper">
+            <div class="contact-row">
+                <a href="https://wa.me/12462547443" title="Message me on WhatsApp">
+                    <img src="images/WhatsApp-20x20-rs.png" alt="WhatsApp" class="contact-icon">
+                </a>
+                <a href="https://wa.me/12462547443">
+                    <span class="contact-text">+1 (246) 254-7443</span>
+                </a>
+            </div>
+
+            <div class="contact-row">
+                <span class="emoji-icon">✉️</span>
+                <a href="mailto:ben@beneverettgk.com">
+                    <span class="contact-text">ben@beneverettgk.com</span>
+                </a>
+            </div>
+            
+            <div class="contact-row">
+              <div class="social-group">
+                <a href="https://www.youtube.com/@beneverettgk" title="beneverettgk on YouTube">
+                    <img src="images/YouTube-20x20-rs.png" alt="YouTube" class="contact-icon">
+                </a>
+                <a href="https://www.instagram.com/beneverettgk" title="beneverettgk on Instagram">
+                    <img src="images/Instagram-20x20-rs.png" alt="Instagram" class="contact-icon">
+                </a>
+                <a href="https://www.linkedin.com/in/beneverettgk" title="beneverettgk on LinkedIn">
+                    <img src="images/LinkedIn-20x20-rs.png" alt="LinkedIn" class="contact-icon">
+                </a>
+                <a href="https://www.facebook.com/beneverettgk" title="beneverettgk on Facebook">
+                    <img src="images/Facebook-20x20-rs.png" alt="Facebook" class="contact-icon">
+                </a>
+            </div>
+                <span class="contact-text"><i>@beneverettgk</i></span>
+            </div>
+        </div>
+        <a href="#top" class="back-to-top">↑ Back to menu</a>
+
+        <h2 id="sec-video">VIDEO</h2>
+
+        <ul class="video-list">
+        <li><strong>Highlight Video:</strong> <a href="https://highlights.beneverettgk.com" target="_blank" title="Watch Highlight Video"><strong>Click Here</strong></a></li>
+        <li>
+            <a href="https://highlights.beneverettgk.com" target="_blank" title="Watch Highlight Video" class="thumbnail-link">
+                <img src="images/highlight_video_thumbnail.jpg" alt="Watch Highlight Video" class="video-thumbnail">
+            </a>
+        </li>
+        <hr class="video-separator">
+        <li><strong>Full Match Videos:</strong>  <a href="https://cv.beneverettgk.com/video.html" target="_blank" title="Watch Full Match Videos"><strong>Click Here</strong></a></li>
+        </ul>
+        <a href="#top" class="back-to-top">↑ Back to menu</a>
+
+        <h2 id="sec-references">REFERENCES</h2>
+        
+        <div class="reference-block">
+            <span class="reference-name">Renaldo Gilkes, CONCACAF A</span><br>
+            Technical Director, Kickstart Rush FC<br>
+            Head Coach, Kickstart Rush Men's 1st Team<br>
+            <a href="mailto:rgilkes@kickstartrush.com">rgilkes@kickstartrush.com</a><br>
+            +1 (246) 825-0607
+        </div>
+        <hr class="video-separator">
+        <div class="reference-block">
+            <span class="reference-name">Daniel Rowe, M.Sc. CSCS</span><br>
+            Head Performance Coach, Become Elite Academy<br>
+            <a href="mailto:becomeelite246@gmail.com">becomeelite246@gmail.com</a><br>
+            +1 (246) 834-0847
+        </div>
+        <hr class="video-separator">       
+        <div class="reference-block">
+            <span class="reference-name">Christian Benjamin, USSF, USC</span><br>
+            Owner and Founder of KeeperStop.com<br>
+            <a href="mailto:christian@keeperstop.com">christian@keeperstop.com</a><br>
+            +1 (508) 221-6819
+        </div>
+        <hr class="video-separator">
+        <div class="reference-block">
+            <span class="reference-name">Chad Bynoe, CONCACAF C</span><br>
+            Head Coach, UWI Blackbirds Men's 1st Team<br>
+            Physical Trainer, Barbados Men's National Team<br>
+            +1 (246) 844-9644
+        </div>
+        <a href="#top" class="back-to-top">↑ Back to menu</a>
+
+    </div>
+
+</div>      
+</body>
+</html>
